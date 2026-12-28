@@ -16,10 +16,15 @@ public class Health : MonoBehaviour
     public void TakeDamage(float _damage)
     {
         CurrentHealth = Mathf.Clamp(CurrentHealth - _damage, 0, StartingHealth);
+        if (CurrentHealth < 0)
+        {
+            anim.SetTrigger("isDead");
+            Destroy(gameObject);
+        }
     }
     public void AddHealth(float _add)
     {
         CurrentHealth = Mathf.Clamp(CurrentHealth + _add, 0, StartingHealth);
     }
-    
+        
 }
